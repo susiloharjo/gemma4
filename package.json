@@ -1,0 +1,24 @@
+{
+  "name": "gemma4",
+  "version": "1.0.0",
+  "description": "Aplikasi web sederhana untuk menguji kemampuan pembacaan gambar (Vision) menggunakan model lokal **Gemma 4 (Effective 2B)** melalui Ollama.",
+  "main": "simple_vision.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/susiloharjo/gemma4.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/susiloharjo/gemma4/issues"
+  },
+  "homepage": "https://github.com/susiloharjo/gemma4#readme",
+  "dependencies": {
+    "cheerio": "^1.2.0",
+    "duck-duck-scrape": "^2.2.7"
+  }
+}

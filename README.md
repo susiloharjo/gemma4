@@ -1,41 +1,39 @@
-# Gemma 4 Vision Test App
+# Gemma 4 Agentic Chat (Ollama + DuckDuckGo)
 
-Aplikasi web sederhana untuk menguji kemampuan pembacaan gambar (Vision) menggunakan model lokal **Gemma 4 (Effective 2B)** melalui Ollama.
+Proyek ini telah direfaktor menjadi arsitektur multi-layanan untuk mendukung **Tool Calling** (Pencarian Web melalui DuckDuckGo) menggunakan model lokal **Gemma 4 (Effective 2B)**.
 
-## Prasyarat
-- **Node.js** terinstall di komputer Anda.
-- **Ollama** terinstall dan sedang berjalan.
+## Arsitektur
+- **Web Service** (Port 3000): Melayani antarmuka chat minimalis gaya GitHub dan meneruskan pesan ke AI Service.
+- **AI Service** (Port 3001): Menangani logika LLM, mendefinisikan *tools*, dan mengelola *tool-calling loop* dengan Ollama & DuckDuckGo.
 
-## Langkah Instalasi & Penggunaan
+## Persiapan
+1.  **Instal Ollama**: Pastikan Ollama sudah terinstal dan berjalan (`ollama serve`).
+2.  **Pull Model**:
+    ```bash
+    ollama pull gemma4:e2b
+    ```
+3.  **Instal Dependensi**:
+    ```bash
+    npm install
+    ```
 
-### 1. Install Ollama
-Jika belum memiliki Ollama, unduh dan install dari situs resminya:
-[https://ollama.com/download](https://ollama.com/download)
+## Cara Menjalankan
+Proyek ini membutuhkan dua layanan yang berjalan secara bersamaan. Buka dua terminal terpisah:
 
-### 2. Download Model Gemma 4
-Buka terminal Anda dan jalankan perintah berikut untuk mengunduh model Gemma 4 varian Effective 2B:
+**Terminal 1 (AI Service):**
 ```bash
-ollama pull gemma4:e2b
+node ai_service.js
 ```
 
-### 3. Jalankan Aplikasi
-Masuk ke direktori proyek ini, lalu jalankan server Node.js:
+**Terminal 2 (Web Service):**
 ```bash
-node simple_vision.js
+node web_service.js
 ```
 
-### 4. Buka di Browser
-Akses aplikasi melalui alamat berikut di browser Anda:
-**[http://localhost:3000](http://localhost:3000)**
+Akses aplikasi melalui browser di: **[http://localhost:3000](http://localhost:3000)**
 
 ## Fitur
-- **Upload Gambar**: Mendukung format JPG, PNG, dan WebP.
-- **Pratinjau Instant**: Melihat gambar sebelum dianalisis.
-- **Analisis Multimodal**: Menggunakan format *Structured Content* dan token `<|image|>` yang dioptimalkan untuk arsitektur Gemma 4.
-- **Proxy Node.js**: Menangani masalah CORS secara otomatis agar Anda tidak perlu mengonfigurasi `OLLAMA_ORIGINS`.
-
----
-documentation:
- - https://ai.google.dev/gemma/docs
- - https://ai.google.dev/gemma/docs/core/prompt-formatting-gemma4
- - https://ai.google.dev/gemma/docs/capabilities/vision/image
+- **Minimalist GitHub UI**: Tampilan bersih, hitam-putih, dengan riwayat percakapan.
+- **Web Search**: Gemma 4 dapat mencari informasi terbaru di internet melalui DuckDuckGo secara otomatis jika diperlukan.
+- **Vision Support**: Tetap mendukung analisis gambar (Multimodal).
+- **Tool Calling Loop**: Menangani perulangan *request-response* antara model dan fungsi eksternal secara transparan.
